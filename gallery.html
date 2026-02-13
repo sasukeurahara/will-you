@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Memories ❤️</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Masonry effect */
+    .masonry {
+      column-count: 2;
+      column-gap: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .masonry {
+        column-count: 3;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .masonry {
+        column-count: 4;
+      }
+    }
+
+    .masonry img {
+      break-inside: avoid;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-b from-pink-200 to-red-300 min-h-screen">
+
+  <!-- Header -->
+  <div class="text-center py-8">
+    <h1 class="text-4xl font-bold text-white drop-shadow-lg">
+      Our Memories 💖
+    </h1>
+    <p class="text-white mt-2">Every picture tells our story</p>
+
+    <button onclick="history.back()"
+      class="mt-4 bg-black text-white px-6 py-2 rounded-lg hover:bg-red-700 transition">
+      ← Back
+    </button>
+  </div>
+
+  <!-- Gallery -->
+  <div class="max-w-7xl mx-auto px-4 pb-10">
+    <div class="masonry">
+
+      <!-- 🔁 COPY THIS LINE UP TO 300 TIMES -->
+      <!-- OR generate with JS (shown below) -->
+
+      <img src="images/1.jpg" class="rounded-xl shadow-lg hover:scale-105 transition duration-300 cursor-pointer" />
+      <img src="images/2.jpg" class="rounded-xl shadow-lg hover:scale-105 transition duration-300 cursor-pointer" />
+      <img src="images/3.jpg" class="rounded-xl shadow-lg hover:scale-105 transition duration-300 cursor-pointer" />
+      <img src="images/4.jpg" class="rounded-xl shadow-lg hover:scale-105 transition duration-300 cursor-pointer" />
+      <img src="images/5.jpg" class="rounded-xl shadow-lg hover:scale-105 transition duration-300 cursor-pointer" />
+
+    </div>
+  </div>
+
+  <!-- OPTIONAL: AUTO-GENERATE 300 IMAGES -->
+  <script>
+    const container = document.querySelector(".masonry");
+    container.innerHTML = "";
+
+    for (let i = 1; i <= 300; i++) {
+      const img = document.createElement("img");
+      img.src = `images/${i}.jpg`;
+      img.className =
+        "rounded-xl shadow-lg hover:scale-105 transition duration-300 cursor-pointer";
+      container.appendChild(img);
+    }
+  </script>
+
+</body>
+</html>
